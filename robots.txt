@@ -32,4 +32,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://pousadanativamar.com.br/sitemap.xml
+Sitemap: https://www.pousadanativamar.com.br/sitemap.xml
