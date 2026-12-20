@@ -122,10 +122,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* Ondas: cada seção entra com a borda de onda, que corre de lado com a rolagem */
 .onda { position: relative; --fundo: var(--branco); background: var(--fundo); view-timeline: --onda block; }
 .onda::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: 42px; background: var(--fundo); pointer-events: none;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 42' preserveAspectRatio='none'%3E%3Cpath d='M0 26C40 26 40 8 80 8s40 18 80 18 40-18 80-18v34H0Z'/%3E%3C/svg%3E") 0 100% / 240px 42px repeat-x;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 42' preserveAspectRatio='none'%3E%3Cpath d='M0 26C40 26 40 8 80 8s40 18 80 18 40-18 80-18v34H0Z'/%3E%3C/svg%3E") 0 100% / 240px 42px repeat-x;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 42' preserveAspectRatio='none'%3E%3Cpath d='M0 26C40 26 40 8 80 8s40 18 80 18v16H0Z'/%3E%3C/svg%3E") 0 100% / 160px 42px repeat-x;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 42' preserveAspectRatio='none'%3E%3Cpath d='M0 26C40 26 40 8 80 8s40 18 80 18v16H0Z'/%3E%3C/svg%3E") 0 100% / 160px 42px repeat-x;
   animation: mare 1s linear both; animation-timeline: --onda; animation-range: entry 0% exit 100%; }
-@keyframes mare { from { -webkit-mask-position: 0 100%; mask-position: 0 100%; } to { -webkit-mask-position: -720px 100%; mask-position: -720px 100%; } }
+@keyframes mare { from { -webkit-mask-position: 0 100%; mask-position: 0 100%; } to { -webkit-mask-position: -640px 100%; mask-position: -640px 100%; } }
 
 /* Destaques */
 .fatos { --fundo: var(--mar); color: #fff; padding: clamp(2.6rem, 6vw, 4rem) 0; }
@@ -208,9 +208,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* Reserva: a tela se abre como uma janela */
 .reserva { position: relative; isolation: isolate; color: #fff; text-align: center; padding: clamp(5rem, 12vw, 8.5rem) 0; overflow: clip; background: #fff; view-timeline: --reserva block; }
-.reserva::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(7,44,61,.78), rgba(7,44,61,.86)); clip-path: inset(0 6% 0 6% round 48px); animation: janela 1s linear both; animation-timeline: --reserva; animation-range: entry 0% entry 80%; }
-.reserva__fundo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 6% 0 6% round 48px); animation: janela 1s linear both; animation-timeline: --reserva; animation-range: entry 0% entry 80%; }
-@keyframes janela { to { clip-path: inset(0 0 0 0 round 0); } }
+.reserva::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(7,44,61,.78), rgba(7,44,61,.86)); animation: janela 1s linear both; animation-timeline: --reserva; animation-range: entry 0% entry 80%; }
+.reserva__fundo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; animation: janela 1s linear both; animation-timeline: --reserva; animation-range: entry 0% entry 80%; }
+@keyframes janela { from { clip-path: inset(0 6% 0 6% round 48px); } to { clip-path: inset(0 0 0 0 round 0); } }
 .reserva__caixa { max-width: 680px; }
 .reserva h2 { color: #fff; }
 .reserva p { margin: 1rem auto 2rem; max-width: 48ch; color: rgba(255,255,255,.9); font-size: 1.12rem; }
@@ -382,3 +382,117 @@ ul { margin: 0; padding: 0; list-style: none; }
   .abertura__acoes { justify-content: center; }
 }
 @media (max-width: 899px) and (min-height: 561px) { .abertura__descer { left: 50%; right: auto; translate: -50% 0; } }
+
+/* ==== 20/12/2026: filmes da própria foto, um dia na pousada e reserva em cartão-postal ==== */
+.viva { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s; pointer-events: none; }
+.viva.tocando { opacity: 1; }
+.cartao-foto { overflow: hidden; }
+.cartao-foto img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Um dia: sem script ou com movimento reduzido, é uma lista simples */
+.dia { --fundo: #CDEBF0; color: var(--mar-fundo); }
+.dia__palco { position: relative; padding: clamp(3.5rem, 8vw, 6rem) 0; isolation: isolate; }
+.dia h2 { text-align: center; }
+.dia__ceus, .dia__astros, .dia__mar { display: none; }
+.dia__momentos { width: min(1080px, 100% - 2.5rem); margin: 2.5rem auto 0; display: grid; gap: 3.5rem; }
+.momento { display: grid; gap: 1.4rem; justify-items: center; text-align: center; }
+.momento__foto { position: relative; overflow: hidden; aspect-ratio: 3 / 4; width: min(100%, 380px); border: 7px solid #fff; border-radius: 20px; background: #fff; box-shadow: 0 30px 50px -30px rgba(7,44,61,.7); }
+.momento__foto img { width: 100%; height: 100%; object-fit: cover; }
+.momento__hora { font-family: var(--titulo); font-size: 1.35rem; color: #9C2A1C; }
+.momento h3 { font-size: clamp(1.6rem, 1.1rem + 2vw, 2.9rem); font-weight: 800; letter-spacing: -.015em; margin-top: .2rem; }
+.momento__texto > p:not(.momento__hora) { margin: .7rem auto 0; max-width: 34ch; font-size: clamp(1.05rem, 1rem + .3vw, 1.25rem); }
+.momento .marcas { justify-content: center; margin-top: 1.1rem; }
+.momento .marcas li { background: rgba(255,255,255,.82); }
+@media (min-width: 900px) {
+  .momento { grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; justify-items: start; text-align: left; }
+  .momento__foto { justify-self: end; }
+  .momento__texto > p:not(.momento__hora) { margin-inline: 0; }
+  .momento .marcas { justify-content: flex-start; }
+}
+
+/* Modo vivo: o céu muda com a rolagem */
+.dia.vivo { height: 420vh; height: 420svh; background: var(--mar-agora, #1FA9BF); transition: background-color .9s; --fundo: #CDEBF0; }
+.dia.vivo .dia__palco { position: sticky; top: 0; height: 100vh; height: 100svh; padding: calc(var(--topo-altura) + clamp(.6rem, 2.4svh, 1.6rem)) 0 0; overflow: clip; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.vivo h2 { font-size: clamp(1.6rem, 1.1rem + 2vw, 2.7rem); transition: color .9s; }
+.vivo .dia__ceus, .vivo .dia__astros { display: block; position: absolute; inset: 0; z-index: -3; }
+.dia__ceus i { position: absolute; inset: 0; opacity: 0; transition: opacity .9s; }
+.dia__ceus i:nth-child(1) { background: linear-gradient(#CDEBF0, #FFE9C4 75%); }
+.dia__ceus i:nth-child(2) { background: linear-gradient(#7FD0E6, #E6F7FA 80%); }
+.dia__ceus i:nth-child(3) { background: linear-gradient(#FFD79A, #FFA877 80%); }
+.dia__ceus i:nth-child(4) { background: linear-gradient(#14204A, #44346B 85%); }
+.dia__ceus i:nth-child(5) { background: radial-gradient(1.5px 1.5px at 12% 18%, #fff, transparent), radial-gradient(1.5px 1.5px at 27% 9%, #fff, transparent), radial-gradient(2px 2px at 44% 22%, #fff, transparent), radial-gradient(1.5px 1.5px at 58% 12%, #fff, transparent), radial-gradient(2px 2px at 91% 34%, #fff, transparent), radial-gradient(1.5px 1.5px at 6% 46%, #fff, transparent), linear-gradient(#081327, #10304A 85%); }
+.dia[data-passo="0"] .dia__ceus i:nth-child(1), .dia[data-passo="1"] .dia__ceus i:nth-child(2), .dia[data-passo="2"] .dia__ceus i:nth-child(3), .dia[data-passo="3"] .dia__ceus i:nth-child(4), .dia[data-passo="4"] .dia__ceus i:nth-child(5) { opacity: 1; }
+.dia__astros { z-index: -2 !important; }
+.dia__sol, .dia__lua { position: absolute; left: 0; top: 0; width: clamp(84px, 11vw, 150px); aspect-ratio: 1; border-radius: 50%; margin: calc(clamp(84px, 11vw, 150px) / -2); will-change: transform; }
+.dia__sol { background: radial-gradient(circle, #FFD873 0 55%, var(--sol) 100%); box-shadow: 0 0 0 18px rgba(255,200,80,.25), 0 0 90px 30px rgba(255,190,60,.45); }
+.dia__lua { background: radial-gradient(circle at 34% 38%, #fff, #DCE6F2 70%); box-shadow: 0 0 70px 14px rgba(220,235,255,.3); width: clamp(60px, 8vw, 108px); margin: calc(clamp(60px, 8vw, 108px) / -2); }
+.vivo .dia__mar { display: block; position: absolute; inset: auto 0 0; height: 112px; z-index: -1; }
+.dia__mar i { position: absolute; inset: 0 -160px 0 0; background: var(--mar-agora, #1FA9BF); transition: background-color .9s;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 42' preserveAspectRatio='none'%3E%3Cpath d='M0 26C40 26 40 8 80 8s40 18 80 18v16H0Z'/%3E%3C/svg%3E") 0 0 / 160px 30px repeat-x, linear-gradient(#000, #000) 0 29px / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 42' preserveAspectRatio='none'%3E%3Cpath d='M0 26C40 26 40 8 80 8s40 18 80 18v16H0Z'/%3E%3C/svg%3E") 0 0 / 160px 30px repeat-x, linear-gradient(#000, #000) 0 29px / 100% 100% no-repeat; animation: marola 7s linear infinite; }
+.dia__mar i:first-child { opacity: .45; top: -14px; animation-duration: 11s; animation-direction: reverse; }
+@keyframes marola { to { transform: translateX(-160px); } }
+.dia[data-passo="0"] { --mar-agora: #137F93; } .dia[data-passo="1"] { --mar-agora: #0F7488; } .dia[data-passo="2"] { --mar-agora: #A8412F; } .dia[data-passo="3"] { --mar-agora: #0B2C4A; } .dia[data-passo="4"] { --mar-agora: #051C2B; }
+.vivo .dia__momentos { position: relative; margin: 0 auto; display: block; width: min(1080px, 100% - 2.5rem); min-height: 0; }
+.vivo .momento { position: absolute; inset: 0; align-content: center; visibility: hidden; opacity: 0; transition: opacity .45s, visibility 0s .45s; }
+.vivo .momento.agora { visibility: visible; opacity: 1; transition: opacity .6s .12s; }
+.vivo .momento__foto { width: auto; height: min(58svh, 540px); transform: rotate(5deg) translateY(50px); transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.vivo .momento__texto { transform: translateY(30px); transition: transform .8s .06s cubic-bezier(.2,.8,.2,1); }
+.vivo .momento.agora .momento__foto { transform: rotate(-2deg); } .vivo .momento:nth-child(even).agora .momento__foto { transform: rotate(2deg); }
+.vivo .momento.agora .momento__texto { transform: none; }
+.dia[data-passo="3"].vivo h2, .dia[data-passo="4"].vivo h2, .vivo .momento:nth-child(n+4) { color: #fff; }
+.vivo .momento:nth-child(n+4) .momento__hora { color: var(--sol); }
+.vivo .momento:nth-child(n+4) .marcas li { color: var(--mar); }
+.dia__horas { display: flex; justify-content: center; gap: .4rem; width: min(760px, 100% - 1.5rem); margin: 0 auto; padding: 0 0 clamp(.9rem, 2.4svh, 1.5rem); }
+.dia__horas[hidden] { display: none; }
+.dia__horas button { flex: 1 1 0; min-width: 0; min-height: 46px; padding: .3rem .4rem; border: 0; border-radius: 999px; background: rgba(0,0,0,.24); color: #fff; font: 700 .98rem/1.1 var(--corpo); cursor: pointer; transition: background-color .3s, color .3s; }
+.dia__horas button:hover { background: rgba(0,0,0,.4); }
+.dia__horas button[aria-current] { background: var(--sol); color: #2A1A00; }
+@media (max-width: 899px) {
+  .vivo .momento { gap: clamp(.7rem, 2svh, 1.3rem); }
+  .vivo .momento__foto { height: min(43svh, 90vw); border-width: 5px; border-radius: 16px; }
+  .vivo .momento .marcas { margin-top: .8rem; gap: .4rem; }
+  .vivo .momento .marcas li { font-size: .86rem; padding: .3rem .7rem; }
+  .vivo .momento__texto > p:not(.momento__hora) { margin-top: .4rem; }
+  .vivo .momento__hora { font-size: 1.15rem; }
+  .dia__horas button { font-size: clamp(.76rem, 3.4vw, .95rem); }
+  .dia.vivo { height: 380vh; height: 380svh; }
+}
+@media (min-width: 600px) and (max-width: 899px) { .vivo .momento__foto { height: min(50svh, 620px); } }
+@media (max-width: 899px) and (max-height: 719px) { .vivo .momento .marcas { display: none; } .vivo .momento__foto { height: 40svh; } }
+
+/* Cartão-postal */
+.reserva { padding: clamp(4.5rem, 9vw, 7rem) 0; }
+.reserva__caixa { max-width: 1040px; }
+.reserva p.reserva__apoio { margin-bottom: 1.8rem; text-wrap: balance; }
+.postal { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; margin-bottom: 1.8rem; text-align: left; }
+.postal[hidden] { display: none; }
+.postal__campos { min-width: 0; display: grid; gap: 1rem; align-content: center; }
+.postal__datas, .postal__gente { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.postal label { font-weight: 700; }
+.postal__datas input { display: block; width: 100%; min-width: 0; min-height: 52px; margin-top: .35rem; padding: 0 .6rem; border: 0; border-radius: 14px; background: #fff; color: var(--mar); font: 600 1rem var(--corpo); }
+.conta { display: grid; grid-template-columns: 46px 1fr 46px; align-items: center; row-gap: .35rem; text-align: center; }
+.conta span { grid-column: 1 / -1; text-align: left; font-weight: 700; }
+.conta button { width: 46px; height: 46px; border: 0; border-radius: 50%; background: rgba(255,255,255,.2); color: #fff; font: 700 1.4rem/1 var(--corpo); cursor: pointer; transition: background-color .2s, scale .2s; }
+.conta button:hover { background: rgba(255,255,255,.34); } .conta button:active { scale: .9; } .conta button:disabled { opacity: .35; cursor: default; }
+.conta output { font: 400 1.7rem var(--titulo); }
+.postal__quero { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; min-width: 0; }
+.postal__quero legend { font-weight: 700; margin-bottom: .45rem; padding: 0; }
+.postal__quero input { position: absolute; opacity: 0; }
+.postal__quero label { position: relative; }
+.postal__quero span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 2px solid rgba(255,255,255,.5); border-radius: 999px; font-size: .97rem; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
+.postal__quero input:checked + span { background: var(--sol); border-color: var(--sol); color: #2A1A00; }
+.postal__quero input:focus-visible + span { outline: 3px solid var(--sol); outline-offset: 3px; }
+.postal__cartao { display: grid; grid-template-columns: 1fr minmax(104px, 34%); gap: 1.1rem; padding: 1.2rem; border-radius: 10px; background: #fff; color: var(--mar); box-shadow: 0 34px 60px -30px rgba(0,0,0,.7); rotate: -1.2deg; transition: rotate .5s cubic-bezier(.2,.8,.2,1); }
+.postal__cartao.escreve { rotate: .8deg; }
+.reserva p.postal__recado { margin: 0; color: var(--mar); font-size: 1.1rem; font-weight: 500; line-height: 1.75; min-height: 10.5em; background: repeating-linear-gradient(transparent 0 calc(1.75em - 1px), #CFE3E8 calc(1.75em - 1px) 1.75em); text-wrap: wrap; }
+.postal__lado { padding-left: 1.1rem; border-left: 2px solid #DDE9EC; }
+.postal__lado img { width: 84px; height: 104px; margin-left: auto; object-fit: cover; padding: 5px; background: #fff; outline: 2px dashed #B9D3DA; }
+.reserva .postal__lado p { margin: 1.1rem 0 0; color: var(--texto-suave); font-size: clamp(.78rem, 3.3vw, .92rem); line-height: 1.7; white-space: nowrap; }
+.reserva p.reserva__fone { margin: 1rem auto 0; font-size: 1rem; }
+.reserva__fone a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+@media (min-width: 900px) { .postal { grid-template-columns: 1fr 1.15fr; gap: 3rem; margin-block: 2.4rem; } .postal__cartao { padding: 1.7rem; } .postal__lado img { width: 104px; height: 130px; } }
+@media (max-width: 899px) { .postal { width: min(560px, 100%); margin-inline: auto; } .postal__quero { justify-content: center; } .postal__quero legend { width: 100%; text-align: center; } }
+@media (max-width: 899px) { .rodape { padding-bottom: 6rem; } }
+.cookies { transition: translate .4s, visibility .4s; }
+.cookies.espera { translate: 0 130%; visibility: hidden; }

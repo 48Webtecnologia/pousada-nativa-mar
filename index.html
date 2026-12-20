@@ -26,7 +26,7 @@
   <link rel="preload" href="/fontes/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fontes/figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/img/capa-piscina-por-do-sol.webp" fetchpriority="high">
-  <link rel="stylesheet" href="/estilo.css?v=20261219">
+  <link rel="stylesheet" href="/estilo.css?v=20261220b">
 
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -130,20 +130,20 @@
     <section class="abertura" id="inicio">
       <div class="abertura__fundo" aria-hidden="true"><img src="/img/capa-fundo.webp" width="240" height="320" alt=""></div>
       <div class="abertura__cartoes" aria-hidden="true">
-        <img class="cartao-foto cartao-foto--esq" src="/img/capa-varanda-redario.webp" width="576" height="768" alt="" decoding="async" fetchpriority="low">
-        <img class="cartao-foto cartao-foto--dir" src="/img/capa-piscina-dia.webp" width="576" height="768" alt="" decoding="async" fetchpriority="low">
-        <img class="cartao-foto cartao-foto--centro" src="/img/capa-piscina-por-do-sol.webp" width="576" height="768" alt="" fetchpriority="high">
+        <span class="cartao-foto cartao-foto--esq"><img src="/img/capa-varanda-redario.webp" width="576" height="768" alt="" decoding="async" fetchpriority="low"></span>
+        <span class="cartao-foto cartao-foto--dir"><img src="/img/piscina-coqueiros.webp" width="576" height="768" alt="" decoding="async" fetchpriority="low" data-viva="/img/viva/piscina-coqueiros.mp4" data-viva-min="900"></span>
+        <span class="cartao-foto cartao-foto--centro"><img src="/img/capa-piscina-por-do-sol.webp" width="576" height="768" alt="" fetchpriority="high" data-viva="/img/viva/piscina-por-do-sol.mp4"></span>
       </div>
       <div class="abertura__texto">
         <p class="abertura__lugar">Nereidas, Guaratuba, Paraná</p>
         <h1>Pousada em Guaratuba a 150&#8239;m da praia</h1>
-        <p class="abertura__apoio">Piscina entre coqueiros, redário na varanda e café caseiro toda manhã. Você fala direto com a pousada e reserva pelo WhatsApp.</p>
+        <p class="abertura__apoio">Piscina entre coqueiros, rede na varanda e café caseiro toda manhã.</p>
         <div class="abertura__acoes">
           <a class="botao botao--sol" href="https://wa.me/5541985121201?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20disponibilidade%20de%20reserva%20na%20Pousada%20Nativamar." target="_blank" rel="noopener" data-evento="whatsapp_abertura">
             <svg aria-hidden="true" viewBox="0 0 24 24" class="i-whats"><use href="#i-whats"/></svg>
             Consultar datas no WhatsApp
           </a>
-          <a class="botao botao--vidro" href="#pousada">Conhecer a pousada</a>
+          <a class="botao botao--vidro" href="#pousada">Ver um dia aqui</a>
         </div>
       </div>
       <a class="abertura__descer" href="#fatos" aria-label="Descer para conhecer a pousada">
@@ -156,77 +156,68 @@
         <li><strong>150 m</strong><span>da Praia das Nereidas, 2 min a pé</span></li>
         <li><strong>Piscina</strong><span>com espreguiçadeiras e guarda-sóis</span></li>
         <li><strong>Café caseiro</strong><span>preparado todas as manhãs</span></li>
-        <li><strong>Para a família</strong><span>suítes com beliche e espaço kids</span></li>
+        <li><strong>Em família</strong><span>suítes com beliche e espaço kids</span></li>
       </ul>
     </section>
 
-    <section class="pousada onda" id="pousada">
-      <div class="envoltorio">
-        <header class="cabeca">
-          <h2>A pousada por dentro</h2>
-          <p>Um lugar simples e bem cuidado, feito para quem quer passar o dia entre a praia e a piscina e dormir bem à noite.</p>
-        </header>
-
-        <article class="ambiente">
-          <figure class="ambiente__foto">
-            <img src="/img/suite-casal.webp" width="592" height="768" loading="lazy" decoding="async" alt="Suíte da Pousada Nativamar com cama de casal, ar-condicionado e ventilador de teto">
-          </figure>
-          <div class="ambiente__texto">
-            <p class="ambiente__rotulo">Suítes</p>
-            <h3>Suítes para casal e família</h3>
-            <p>Quartos claros e arejados, com cama de casal e beliche para as crianças. Tudo pensado para chegar da praia, tomar banho e descansar.</p>
-            <ul class="marcas">
-              <li>Cama de casal + beliche</li>
-              <li>Ar-condicionado</li>
-              <li>TV</li>
-              <li>Wi-Fi gratuito</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="ambiente ambiente--inverso">
-          <figure class="ambiente__foto">
-            <img src="/img/piscina-coqueiros.webp" width="576" height="768" loading="lazy" decoding="async" alt="Piscina da pousada com cadeiras brancas, coqueiros e muro vermelho decorado">
-          </figure>
-          <div class="ambiente__texto">
-            <p class="ambiente__rotulo">Lazer</p>
-            <h3>Piscina sob o sol</h3>
-            <p>A piscina fica no pátio, cercada de coqueiros e árvores, com solário, espreguiçadeiras e guarda-sóis. Lugar para as crianças brincarem e os adultos relaxarem.</p>
-            <ul class="marcas">
-              <li>Espreguiçadeiras e guarda-sóis</li>
-              <li>Cercada de verde</li>
-              <li>Ambiente seguro e familiar</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="ambiente">
-          <figure class="ambiente__foto">
-            <img src="/img/varanda-redario.webp" width="576" height="768" loading="lazy" decoding="async" alt="Varanda coberta com rede, mesas rústicas de madeira e vista para a vegetação">
-          </figure>
-          <div class="ambiente__texto">
-            <p class="ambiente__rotulo">Convivência</p>
-            <h3>Redário e salão de jogos</h3>
-            <p>Na varanda coberta, a rede pega a brisa do litoral: bom para ler ou tirar um cochilo depois do almoço. No salão, a mesa de sinuca reúne a família à noite.</p>
-            <ul class="marcas">
-              <li>Redário na varanda</li>
-              <li>Mesa de sinuca</li>
-              <li>Mesas rústicas de madeira</li>
-              <li>Espaço kids</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="ambiente ambiente--inverso">
-          <figure class="ambiente__foto">
-            <img src="/img/cafe-da-manha.webp" width="576" height="768" loading="lazy" decoding="async" alt="Mesa do café da manhã da pousada com bolo caseiro, pães e frutas">
-          </figure>
-          <div class="ambiente__texto">
-            <p class="ambiente__rotulo">Café da manhã</p>
-            <h3>Café caseiro, feito ali mesmo</h3>
-            <p>Bolo, pães e frutas preparados todas as manhãs pela cozinha da pousada, servidos ao lado da área da piscina.</p>
-          </div>
-        </article>
+    <section class="dia onda" id="pousada" data-passo="0">
+      <div class="dia__palco">
+        <div class="dia__ceus" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="dia__astros" aria-hidden="true"><b class="dia__sol"></b><b class="dia__lua"></b></div>
+        <div class="dia__mar" aria-hidden="true"><i></i><i></i></div>
+        <h2>Um dia na Nativamar</h2>
+        <div class="dia__momentos">
+          <article class="momento" id="dia-manha">
+            <figure class="momento__foto"><img src="/img/cafe-da-manha.webp" width="576" height="768" loading="lazy" decoding="async" alt="Mesa do café da manhã da pousada com bolo caseiro, pães e frutas"></figure>
+            <div class="momento__texto">
+              <p class="momento__hora">Manhã</p>
+              <h3>Café caseiro, feito ali mesmo</h3>
+              <p>Bolo, pães e frutas preparados todas as manhãs pela cozinha da pousada.</p>
+            </div>
+          </article>
+          <article class="momento" id="dia-dia">
+            <figure class="momento__foto"><img src="/img/piscina-coqueiros.webp" width="576" height="768" loading="lazy" decoding="async" alt="Piscina da pousada com cadeiras brancas, coqueiros e muro vermelho decorado" data-viva="/img/viva/piscina-coqueiros.mp4"></figure>
+            <div class="momento__texto">
+              <p class="momento__hora">Sol alto</p>
+              <h3>Piscina sob o sol</h3>
+              <p>Coqueiros em volta, sombra de guarda-sol e a praia a 150 metros.</p>
+              <ul class="marcas"><li>Espreguiçadeiras</li><li>Guarda-sóis</li></ul>
+            </div>
+          </article>
+          <article class="momento" id="dia-tarde">
+            <figure class="momento__foto"><img src="/img/varanda-redario.webp" width="576" height="768" loading="lazy" decoding="async" alt="Varanda coberta com rede, mesas rústicas de madeira e vista para a vegetação"></figure>
+            <div class="momento__texto">
+              <p class="momento__hora">Tarde</p>
+              <h3>Rede na varanda</h3>
+              <p>A brisa do litoral pede um cochilo depois do almoço.</p>
+              <ul class="marcas"><li>Redário</li><li>Mesas de madeira</li><li>Espaço kids</li></ul>
+            </div>
+          </article>
+          <article class="momento" id="dia-noite">
+            <figure class="momento__foto"><img src="/img/salao-jogos-sinuca.webp" width="576" height="768" loading="lazy" decoding="async" alt="Salão de jogos da pousada com mesa de sinuca e mesas ao fundo"></figure>
+            <div class="momento__texto">
+              <p class="momento__hora">Noite</p>
+              <h3>Sinuca no salão de jogos</h3>
+              <p>A mesa reúne a família à noite.</p>
+            </div>
+          </article>
+          <article class="momento" id="dia-sono">
+            <figure class="momento__foto"><img src="/img/suite-casal.webp" width="592" height="768" loading="lazy" decoding="async" alt="Suíte da Pousada Nativamar com cama de casal, ar-condicionado e ventilador de teto"></figure>
+            <div class="momento__texto">
+              <p class="momento__hora">Boa noite</p>
+              <h3>Suítes para casal e família</h3>
+              <p>Banho tomado, ar ligado e cama arrumada.</p>
+              <ul class="marcas"><li>Cama de casal + beliche</li><li>Ar-condicionado</li><li>TV</li><li>Wi-Fi gratuito</li></ul>
+            </div>
+          </article>
+        </div>
+        <div class="dia__horas" role="group" aria-label="Momentos do dia" hidden>
+          <button type="button" data-hora="0">Manhã</button>
+          <button type="button" data-hora="1">Sol alto</button>
+          <button type="button" data-hora="2">Tarde</button>
+          <button type="button" data-hora="3">Noite</button>
+          <button type="button" data-hora="4">Suítes</button>
+        </div>
       </div>
     </section>
 
@@ -235,7 +226,7 @@
         <header class="cabeca cabeca--linha">
           <div>
             <h2>Fotos da pousada</h2>
-            <p>Deslize para ver os ambientes. Toque numa foto para ampliar.</p>
+            <p>Toque numa foto para ampliar.</p>
           </div>
           <div class="fotos__setas">
             <button type="button" class="seta" data-trilho="-1" aria-label="Fotos anteriores"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -268,7 +259,7 @@
       <div class="envoltorio lugar__grade">
         <div class="lugar__texto">
           <h2>Pertinho da praia, longe do barulho</h2>
-          <p>A pousada fica numa rua calma do bairro Nereidas, em Guaratuba. Dá para ir à praia a pé e resolver tudo sem pegar o carro.</p>
+          <p>Rua calma no bairro Nereidas. Praia, mercado e padaria a pé.</p>
           <address>R. Panamá, 25 – Nereidas, Guaratuba – PR, 83280-000</address>
           <ul class="distancias">
             <li><strong>150 m</strong> Praia das Nereidas, 2 min a pé</li>
@@ -286,9 +277,34 @@
     <section class="reserva" id="reserva">
       <img class="reserva__fundo" src="/img/piscina-por-do-sol.webp" width="576" height="768" loading="lazy" decoding="async" alt="" aria-hidden="true">
       <div class="envoltorio reserva__caixa">
-        <h2>Reserve direto com a pousada</h2>
-        <p>Mande as datas e o número de pessoas no WhatsApp. A própria pousada responde com a disponibilidade e o valor.</p>
-        <a class="botao botao--sol botao--grande" href="https://wa.me/5541985121201?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20disponibilidade%20de%20reserva%20na%20Pousada%20Nativamar." target="_blank" rel="noopener" data-evento="whatsapp_reserva"><span class="rotulo-fone">Chamar no WhatsApp <span class="fone">(41)&nbsp;98512&#8209;1201</span></span></a>
+        <h2>Escreva o seu cartão-postal</h2>
+        <p class="reserva__apoio">Escolha as datas e mande pronto para a pousada, que responde com a disponibilidade e o valor.</p>
+        <form class="postal" id="postal" hidden>
+          <div class="postal__campos">
+            <div class="postal__datas">
+              <label>Chegada<input type="date" name="chegada"></label>
+              <label>Saída<input type="date" name="saida"></label>
+            </div>
+            <div class="postal__gente">
+              <div class="conta" role="group" aria-label="Adultos"><span>Adultos</span><button type="button" data-soma="-1" aria-label="Menos adultos">−</button><output data-conta="adultos" data-min="1" data-max="12">2</output><button type="button" data-soma="1" aria-label="Mais adultos">+</button></div>
+              <div class="conta" role="group" aria-label="Crianças"><span>Crianças</span><button type="button" data-soma="-1" aria-label="Menos crianças">−</button><output data-conta="criancas" data-min="0" data-max="8">0</output><button type="button" data-soma="1" aria-label="Mais crianças">+</button></div>
+            </div>
+            <fieldset class="postal__quero"><legend>Quero saber sobre</legend>
+              <label><input type="checkbox" value="o valor da diária"><span>Diária</span></label>
+              <label><input type="checkbox" value="a suíte com beliche"><span>Suíte com beliche</span></label>
+              <label><input type="checkbox" value="o café da manhã"><span>Café da manhã</span></label>
+            </fieldset>
+          </div>
+          <div class="postal__cartao">
+            <p class="postal__recado" id="recado" aria-live="polite"></p>
+            <div class="postal__lado" aria-hidden="true">
+              <img src="/img/piscina-por-do-sol-360.webp" width="360" height="480" loading="lazy" alt="">
+              <p>Nativamar<br>R. Panamá, 25<br>Guaratuba, PR</p>
+            </div>
+          </div>
+        </form>
+        <a class="botao botao--sol botao--grande" id="enviar" href="https://wa.me/5541985121201?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20disponibilidade%20de%20reserva%20na%20Pousada%20Nativamar." target="_blank" rel="noopener" data-evento="whatsapp_reserva"><svg aria-hidden="true" viewBox="0 0 24 24" class="i-whats"><use href="#i-whats"/></svg><span class="rotulo-fone">Enviar no WhatsApp</span></a>
+        <p class="reserva__fone">ou ligue <a href="tel:+5541985121201" class="fone">(41)&nbsp;98512&#8209;1201</a></p>
       </div>
     </section>
 
@@ -340,7 +356,7 @@
       </nav>
       <div>
         <h2>Contato</h2>
-        <a href="https://wa.me/5541985121201" target="_blank" rel="noopener">WhatsApp <span class="fone">(41)&nbsp;98512&#8209;1201</span></a>
+        <a href="https://wa.me/5541985121201" target="_blank" rel="noopener">WhatsApp&nbsp;<span class="fone">(41)&nbsp;98512&#8209;1201</span></a>
         <a href="https://www.instagram.com/pousadanativamar/" target="_blank" rel="noopener">Instagram @pousadanativamar</a>
         <a href="https://www.facebook.com/Nativamarpousada/" target="_blank" rel="noopener">Facebook Pousada Nativamar</a>
         <p>R. Panamá, 25 – Nereidas, Guaratuba – PR</p>
@@ -373,6 +389,6 @@
     </div>
   </div>
 
-  <script src="/app.js?v=20261219" defer></script>
+  <script src="/app.js?v=20261220b" defer></script>
 </body>
 </html>
