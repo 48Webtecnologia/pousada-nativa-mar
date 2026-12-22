@@ -222,7 +222,7 @@
     const lista = quero.length > 1 ? quero.slice(0, -1).join(', ') + ' e ' + quero.at(-1) : quero[0];
     const texto = `Olá, Nativamar! ${quando}. Seremos ${gente}.${lista ? ` Quero saber sobre ${lista}.` : ''} Tem vaga?`.replace('Seremos 1 adulto.', 'Será 1 adulto.');
     recado.textContent = texto;
-    enviar.href = 'https://wa.me/5541985121201?text=' + encodeURIComponent(texto);
+    enviar.href = 'https://wa.me/5541997147724?text=' + encodeURIComponent(texto);
     f.querySelectorAll('.conta').forEach(g => {
       const o = g.querySelector('output'), [menos, mais] = g.querySelectorAll('button');
       menos.disabled = Number(o.textContent) <= Number(o.dataset.min);
